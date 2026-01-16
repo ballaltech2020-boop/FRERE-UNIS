@@ -1,0 +1,35 @@
+.main-layout {
+  min-height: 100vh;
+  background: var(--gray-50);
+}
+
+.main-content {
+  margin-left: 280px;
+  margin-top: 70px;
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 70px);
+  transition: margin-left var(--transition-normal);
+}
+
+.main-content.sidebar-collapsed {
+  margin-left: 80px;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    padding: var(--spacing-md);
+  }
+}
+/* Print Styles */
+@media print {
+  .main-layout {
+    background: white;
+  }
+
+  .main-content {
+    margin-left: 0;
+    margin-top: 0;
+    padding: 0;
+  }
+}

@@ -1,0 +1,486 @@
+.recu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10001;
+  animation: fadeIn 0.2s ease;
+}
+
+.recu-modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+
+.recu-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.btn-pdf {
+  flex: 1;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: var(--text-base);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+}
+
+.btn-pdf:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.4);
+}
+
+.btn-print {
+  flex: 1;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: linear-gradient(135deg, var(--primary-red) 0%, #b91c1c 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: var(--text-base);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.btn-print:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4);
+}
+
+.btn-close-recu {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: white;
+  color: var(--gray-700);
+  border: 2px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-close-recu:hover {
+  background: var(--gray-100);
+  border-color: var(--gray-400);
+}
+
+.recu-content {
+  padding: var(--spacing-xl);
+  font-family: 'Courier New', monospace;
+  background: white;
+}
+
+.recu-header {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.recu-company {
+  font-size: 2rem;
+  font-weight: 900;
+  margin: 0;
+  color: var(--primary-red);
+  letter-spacing: 2px;
+}
+
+.recu-tagline {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  margin: var(--spacing-xs) 0 0;
+  font-weight: 600;
+}
+
+.recu-separator {
+  border-top: 2px dashed var(--gray-300);
+  margin: var(--spacing-lg) 0;
+}
+
+.recu-info {
+  margin-bottom: var(--spacing-lg);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-xs) 0;
+  font-size: var(--text-sm);
+}
+
+.info-label {
+  font-weight: 700;
+  color: var(--gray-700);
+}
+
+.info-value {
+  color: var(--gray-900);
+}
+
+.recu-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--spacing-lg) 0;
+}
+
+.recu-table thead {
+  border-bottom: 2px solid var(--gray-900);
+}
+
+.recu-table th {
+  text-align: left;
+  padding: var(--spacing-sm) var(--spacing-xs);
+  font-weight: 900;
+  font-size: var(--text-sm);
+  color: var(--gray-900);
+}
+
+.recu-table th:first-child,
+.recu-table td:first-child {
+  text-align: center;
+  width: 50px;
+}
+
+.recu-table th:last-child,
+.recu-table td:last-child {
+  text-align: right;
+}
+
+.recu-table tbody tr {
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.recu-table td {
+  padding: var(--spacing-sm) var(--spacing-xs);
+  font-size: var(--text-sm);
+}
+
+.qty-cell {
+  font-weight: 700;
+  text-align: center;
+}
+
+.product-cell {
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.price-cell,
+.total-cell {
+  text-align: right;
+  font-weight: 600;
+}
+
+.recu-totals {
+  margin: var(--spacing-lg) 0;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-xs) 0;
+  font-size: var(--text-base);
+}
+
+.total-row.grand-total {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md) 0;
+  border-top: 2px solid var(--gray-900);
+  border-bottom: 2px solid var(--gray-900);
+}
+
+.total-row.grand-total .total-label,
+.total-row.grand-total .total-value {
+  font-weight: 900;
+  font-size: var(--text-xl);
+  color: var(--primary-red);
+}
+
+.recu-payment {
+  margin: var(--spacing-lg) 0;
+}
+
+.payment-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-sm) 0;
+  font-size: var(--text-base);
+}
+
+.payment-label {
+  font-weight: 700;
+  color: var(--gray-700);
+}
+
+.payment-value {
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.recu-footer {
+  text-align: center;
+  margin-top: var(--spacing-xl);
+}
+
+.footer-text {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: var(--spacing-xs) 0;
+  color: var(--gray-900);
+}
+
+.footer-contact {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  margin: var(--spacing-xs) 0;
+}
+
+/* Print styles */
+@media print {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  .recu-overlay {
+    background: white;
+    position: static;
+    backdrop-filter: none;
+    display: block;
+  }
+
+  .recu-modal {
+    box-shadow: none;
+    max-width: 80mm;
+    width: 80mm;
+    margin: 0 auto;
+    border-radius: 0;
+    max-height: none;
+    overflow: visible;
+    background: white;
+  }
+
+  .no-print,
+  .recu-actions {
+    display: none !important;
+  }
+
+  .recu-content {
+    padding: 3mm 5mm;
+    font-size: 10pt;
+    line-height: 1.4;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    color: black;
+    background: white;
+  }
+
+  .recu-header {
+    margin-bottom: 2mm;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .recu-company {
+    font-size: 14pt;
+    font-weight: bold;
+    color: black;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5mm;
+  }
+
+  .recu-tagline {
+    font-size: 9pt;
+    color: black;
+    font-weight: normal;
+    margin-bottom: 1mm;
+  }
+
+  .recu-separator {
+    border: none;
+    margin: 1mm 0;
+    height: 0;
+    page-break-inside: avoid;
+  }
+
+  .recu-info {
+    margin-bottom: 2mm;
+    page-break-inside: avoid;
+  }
+
+  .info-row {
+    padding: 0.3mm 0;
+    font-size: 9pt;
+    line-height: 1.3;
+  }
+
+  .info-label,
+  .info-value {
+    color: black;
+    font-weight: normal;
+  }
+
+  .recu-table {
+    margin: 2mm 0;
+    font-size: 9pt;
+    page-break-inside: avoid;
+    border-collapse: collapse;
+  }
+
+  .recu-table thead {
+    border-bottom: 1px solid black;
+  }
+
+  .recu-table th {
+    padding: 1mm 1mm;
+    font-size: 9pt;
+    font-weight: bold;
+    color: black;
+    text-align: left;
+  }
+
+  .recu-table th:first-child {
+    text-align: center;
+  }
+
+  .recu-table th:last-child,
+  .recu-table th:nth-child(3),
+  .recu-table th:nth-child(4) {
+    text-align: right;
+  }
+
+  .recu-table tbody tr {
+    border-bottom: none;
+  }
+
+  .recu-table td {
+    padding: 0.8mm 1mm;
+    font-size: 9pt;
+    color: black;
+  }
+
+  .qty-cell {
+    text-align: center;
+    font-weight: normal;
+  }
+
+  .product-cell {
+    font-weight: normal;
+  }
+
+  .price-cell,
+  .total-cell {
+    text-align: right;
+    font-weight: normal;
+  }
+
+  .recu-totals {
+    margin: 2mm 0;
+    page-break-inside: avoid;
+  }
+
+  .total-row {
+    padding: 0.5mm 0;
+    font-size: 9pt;
+  }
+
+  .total-label {
+    font-weight: normal;
+  }
+
+  .total-row.grand-total {
+    margin-top: 1mm;
+    padding: 1mm 0;
+    border-top: none;
+    border-bottom: none;
+  }
+
+  .total-row.grand-total .total-label,
+  .total-row.grand-total .total-value {
+    font-size: 12pt;
+    font-weight: bold;
+    color: black;
+  }
+
+  .recu-payment {
+    margin: 2mm 0;
+    page-break-inside: avoid;
+  }
+
+  .payment-row {
+    padding: 0.5mm 0;
+    font-size: 9pt;
+  }
+
+  .payment-label,
+  .payment-value {
+    color: black;
+    font-weight: normal;
+  }
+
+  .recu-footer {
+    margin-top: 3mm;
+    border-top: none;
+    padding-top: 2mm;
+    page-break-inside: avoid;
+  }
+
+  .footer-text {
+    font-size: 10pt;
+    margin: 0.5mm 0;
+    color: black;
+    font-weight: normal;
+  }
+
+  .footer-contact {
+    font-size: 8pt;
+    color: black;
+    margin: 0.3mm 0;
+  }
+
+  /* Optimisation pour ticket thermique 80mm */
+  @page {
+    size: 80mm auto;
+    margin: 2mm 3mm;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: white !important;
+  }
+
+  /* Éviter les sauts de page */
+  .recu-content {
+    page-break-inside: avoid;
+  }
+}
